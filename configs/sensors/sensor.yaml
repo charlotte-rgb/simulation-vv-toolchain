@@ -1,0 +1,89 @@
+# Unified LiDAR Characterization Configuration
+# Use this file for both single runs and parameter sweeps.
+#
+# Usage:
+#   Single run:  python run.py --project sensor --config configs/sensors/sensor.yaml
+#   Sweep mode:  python run.py --project sensor --config configs/sensors/sensor.yaml --sweep
+
+# ============================================================================
+# CARLA Connection
+# ============================================================================
+host: "127.0.0.1"
+port: 2000
+map: "Town03"
+
+# ============================================================================
+# Run Parameters
+# ============================================================================
+duration: 10  # seconds - how long to collect LiDAR frames
+
+# Controlled static targets to generate returns (not used for detection)
+target_distances_m: [10.0, 25.0, 45.0, 65.0]
+target_lateral_offsets_m: [-2.0, 2.0]
+
+# ============================================================================
+# LiDAR Sensor Configuration
+# ============================================================================
+lidar:
+  # Intrinsic parameters
+  range: 50.0  # meters - maximum sensing range
+  points_per_second: 100000
+  rotation_frequency: 10.0  # Hz
+  upper_fov: 15.0  # degrees - vertical field of view (upper)
+  lower_fov: -25.0  # degrees - vertical field of view (lower)
+  
+  # Extrinsic parameters (relative to vehicle)
+  location:
+    x: 2.0
+    y: 0.0
+    z: 1.5
+  
+  rotation:
+    pitch: 0.0
+    yaw: 0.0
+    roll: 0.0
+
+# ============================================================================
+# Characterization Parameters (can be overridden by sweep)
+# ============================================================================
+# These are intentionally simple and map directly into the LiDAR characterization model:
+range: 50.0         # meters - overrides lidar.range during sweeps
+noise_stddev: 0.0   # meters - applied as Gaussian xyz noise
+
+# Optional: noise-driven point dropout model to show density reduction under higher noise
+# p_drop = 1 - exp(-dropout_lambda * noise_stddev)
+dropout_lambda: 20.0
+
+# ============================================================================
+# Output Configuration
+# ============================================================================
+# Subdirectory under the toolchain output dir (default toolchain output is `results/`)
+output_dir: "sensor"
+
+# ============================================================================
+# Optional visualization: save a PNG snapshot with LiDAR points overlaid on RGB
+# ============================================================================
+snapshot:
+  enabled: true
+  # Keep it attached to the ego vehicle so it always sees the same scene framing.
+  camera:
+    image_size_x: 1280
+    image_size_y: 720
+    fov: 90.0
+    # Behind and above the ego vehicle, looking forward/down a bit
+    location: { x: -8.0, y: 0.0, z: 3.0 }
+    rotation: { pitch: -15.0, yaw: 0.0, roll: 0.0 }
+  # Overlay tuning (trade visual clarity vs runtime)
+  max_points: 20000
+  every_n: 2
+  point_radius: 1
+  color_by: "depth"   # "depth" (camera-forward distance) or "range" (euclidean)
+
+# ============================================================================
+# Parameter Sweep Configuration (optional - used with --sweep flag)
+# ============================================================================
+# When running with --sweep, these parameters will be systematically varied
+# Total runs = product of all array lengths (e.g., 5 × 4 = 20 runs)
+sweep:
+  noise_stddev: [0.0, 0.01, 0.02, 0.03, 0.05]  # meters
+  range: [20.0, 30.0, 50.0, 70.0]              # meters

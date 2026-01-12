@@ -1,0 +1,40 @@
+# Vehicle Dynamics Configuration
+
+# CARLA connection
+host: "127.0.0.1"
+port: 2000
+map: "Town03"
+
+# Physical parameters
+mass: 2000  # kg
+tire_friction: 1.0
+suspension_stiffness: 10.0
+damping_rate: 0.3
+
+# Test selection
+test: "both"  # "braking", "cornering", or "both"
+
+# Test parameters
+braking:
+  initial_speed: 50.0  # km/h
+  brake_intensity: 1.0
+  duration: 5.0  # seconds
+
+cornering:
+  speed: 40.0  # km/h
+  steer_angle: 0.5
+  duration: 5.0  # seconds
+
+# Stability thresholds
+max_roll_braking: 10  # degrees
+max_pitch_braking: 10  # degrees
+max_roll_cornering: 25  # degrees
+
+# Output
+output_dir: "vehicle"
+
+# Sweep parameters (optional - used with --sweep)
+sweep:
+  mass: [1500, 2000, 2500]
+  tire_friction: [0.8, 1.0, 1.2, 1.5]
+  suspension_stiffness: [5.0, 10.0, 15.0, 20.0]

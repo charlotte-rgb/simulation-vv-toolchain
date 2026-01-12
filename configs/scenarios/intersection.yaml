@@ -1,0 +1,40 @@
+# Intersection Scenario Configuration
+
+# CARLA connection
+host: "127.0.0.1"
+port: 2000
+
+# Geometric parameters
+lane_width: 2.5  # meters
+turn_radius: 8.0  # meters
+shoulder_width: 1.5  # meters
+
+# Scenario parameters
+duration: 15  # seconds
+map: "xodr_maps/custom_intersection.xodr"
+follow_ego: true
+
+# Vehicle parameters
+speed_reduction: 40  # percentage below speed limit
+num_npc_vehicles: 3
+
+# Spawn parameters
+spawn_distance_min: 20  # meters from intersection
+spawn_distance_max: 100  # meters from intersection
+
+# Traffic manager settings
+global_distance_to_leading_vehicle: 3.5
+auto_lane_change: false
+ignore_lights_percentage: 0  # ego vehicle always obeys
+
+# Metrics thresholds
+max_lane_invasions: 3
+max_collisions: 2
+
+# Output
+output_dir: "scenario"
+
+# Sweep parameters (optional - used with --sweep)
+sweep:
+  lane_width: [3.4, 3.6, 3.8, 4.0, 4.2, 4.4, 4.6, 4.8, 5.0, 5.5, 6.0, 8.0]
+  turn_radius: [2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 7.5, 10.0]
